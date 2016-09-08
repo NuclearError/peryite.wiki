@@ -10,14 +10,14 @@ When attempting to integrate a Phaser project into an AngularJS partial, I found
 
 NB. the type attribute and other peripheral information has been removed for brevity
 
-`<div id='phaser-container'></div>
-<script src="projects/phaser/js/phaser.js"></script>
-<script src="projects/phaser/js/states/Boot.js"></script> 
-<script src="projects/phaser/js/states/Preload.js"></script>
-<script src="projects/phaser/js/states/Home.js"></script>
-<script src="projects/phaser/js/states/Game.js"></script
-<script src="projects/phaser/js/prefabs/etc"></script>
-<script src="projects/phaser/js/main.js"></script>`
+    <div id='phaser-container'></div>
+    <script src="projects/phaser/js/phaser.js"></script>
+    <script src="projects/phaser/js/states/Boot.js"></script> 
+    <script src="projects/phaser/js/states/Preload.js"></script>
+    <script src="projects/phaser/js/states/Home.js"></script>
+    <script src="projects/phaser/js/states/Game.js"></script
+    <script src="projects/phaser/js/prefabs/etc"></script>
+    <script src="projects/phaser/js/main.js"></script>
 
 Phaser needs to run through Boot, Preload, Home and Game in order and doesn't like the order of files being changed. The file that ultimately starts the whole process (in my case) is 'main.js' which already appears last in the list, where you'd expect it to be.
 
@@ -31,11 +31,11 @@ Ideally I'd want the scripts in the Angular partial to all be loaded completely 
 
 This is the script from Phaser's main.js file:
 
-`Azura.game = new Phaser.Game(640, 320, Phaser.AUTO, 'phaser-container');  `
-`Azura.game.state.add('Boot', Azura.Boot); `
-`Azura.game.state.add('Preload', Azura.Preload);`
-`Azura.game.state.add('Home', Azura.Home); `
-`Azura.game.state.add('Game', Azura.Game);`
-`Azura.game.state.start('Boot');  ` 
+    Azura.game = new Phaser.Game(640, 320, Phaser.AUTO, 'phaser-container'); 
+    Azura.game.state.add('Boot', Azura.Boot);
+    Azura.game.state.add('Preload', Azura.Preload);
+    Azura.game.state.add('Home', Azura.Home); 
+    Azura.game.state.add('Game', Azura.Game);
+    Azura.game.state.start('Boot'); 
 
 What I'd like to do is build some kind of event listener that fires when all script tags within the phaser.html Angular partial have finished loading. The event that fires could then trigger the `state.start('Boot')` method.
