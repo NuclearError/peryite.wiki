@@ -39,3 +39,5 @@ This is the script from Phaser's main.js file:
     Azura.game.state.start('Boot'); 
 
 What I'd like to do is build some kind of event listener that fires when all script tags within the phaser.html Angular partial have finished loading. The event that fires could then trigger the `state.start('Boot')` method.
+
+See [Creating a Directive that Adds Event Listeners](https://docs.angularjs.org/guide/directive)
