@@ -10,14 +10,14 @@ When attempting to integrate a Phaser project into an AngularJS partial, I found
 
 NB. the type attribute and other peripheral information has been removed for brevity
 
-`<div id='phaser-container'></div>`
-`<script src="projects/phaser/js/phaser.js"></script>`
-`<script src="projects/phaser/js/states/Boot.js"></script>  `
-`<script src="projects/phaser/js/states/Preload.js"></script>`
-`<script src="projects/phaser/js/states/Home.js"></script> `
-`<script src="projects/phaser/js/states/Game.js"></script>`
-`<script src="projects/phaser/js/prefabs/etc"></script>`
-`<script src="projects/phaser/js/main.js"></script>`
+`<div id='phaser-container'></div>
+<script src="projects/phaser/js/phaser.js"></script>
+<script src="projects/phaser/js/states/Boot.js"></script> 
+<script src="projects/phaser/js/states/Preload.js"></script>
+<script src="projects/phaser/js/states/Home.js"></script>
+<script src="projects/phaser/js/states/Game.js"></script
+<script src="projects/phaser/js/prefabs/etc"></script>
+<script src="projects/phaser/js/main.js"></script>`
 
 Phaser needs to run through Boot, Preload, Home and Game in order and doesn't like the order of files being changed. The file that ultimately starts the whole process (in my case) is 'main.js' which already appears last in the list, where you'd expect it to be.
 
